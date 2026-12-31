@@ -18,7 +18,13 @@ Reload a running tmux with `tmux source-file ~/.config/tmux/tmux.conf`. Keys rem
 
 ## macOS settings
 
-- Keep "Switch to Desktop 1-9" off in System Settings > Keyboard > Keyboard Shortcuts > Mission Control. Those shortcuts use `Ctrl+1` to `Ctrl+9`.
+Turn off the Spaces shortcuts, or `Ctrl+Left/Right` never reach tmux:
+
+1. Open System Settings > Keyboard > Keyboard Shortcuts > Mission Control. On macOS 12 or older: System Preferences > Keyboard > Shortcuts > Mission Control.
+2. Untick "Move left a space" and "Move right a space". If they are not listed, expand "Mission Control" in the list.
+3. Click Done.
+
+You can still switch Spaces with a three or four finger swipe, or from Mission Control.
 
 ## iTerm2 settings
 
@@ -26,8 +32,16 @@ Reload a running tmux with `tmux source-file ~/.config/tmux/tmux.conf`. Keys rem
 | --- | --- | --- |
 | Profiles > Keys: Left Option key (and Right, if you use it) | `Esc+` | all Option shortcuts |
 | Profiles > Keys: Treat option as Alt for special keys like arrows | on | `Option+Shift+arrows` |
-| Profiles > Keys: Apps can change how keys are reported | on | `Ctrl+1` to `Ctrl+9` |
 | General > Selection: Applications in terminal may access clipboard | on | copying from tmux to the Mac clipboard |
+
+Older iTerm2 versions do not have "Treat option as Alt". If prefix, `Option+Shift+arrows` does nothing in tmux, add these in Profiles > Keys > Key Mappings with the action "Send Escape Sequence":
+
+| Shortcut | Esc+ |
+| --- | --- |
+| `Option+Shift+Up` | `[1;4A` |
+| `Option+Shift+Down` | `[1;4B` |
+| `Option+Shift+Right` | `[1;4C` |
+| `Option+Shift+Left` | `[1;4D` |
 
 Do not load the "Natural Text Editing" key preset: it turns `Option+Left/Right` into word jumps, so they no longer reach tmux as pane keys.
 
@@ -51,8 +65,7 @@ The prefix is `Option+q`: press it, let go, then press the next key. Capital let
 | --- | --- |
 | prefix, `t` | New window in the current folder |
 | prefix, `k` | Kill window (does not ask) |
-| `Option+Shift+Left` / `Option+Shift+Right` | Previous / next window |
-| `Ctrl+1` to `Ctrl+9` | Go to window 1 to 9 |
+| `Ctrl+Left` / `Ctrl+Right` | Previous / next window (wraps around) |
 | prefix, `1` to `9` | Go to window 1 to 9 (tmux default) |
 | prefix, `,` | Rename window (tmux default) |
 
